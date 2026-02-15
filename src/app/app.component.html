@@ -1,0 +1,64 @@
+@if (loading()) {
+  <div class="page">
+    <div class="loading" role="status" aria-live="polite">
+      <span class="spinner" aria-hidden></span>
+      <p>Loading your matches…</p>
+    </div>
+  </div>
+} @else if (error()) {
+  <div class="page">
+    <div class="error" role="alert">
+      <p>{{ error() }}</p>
+    </div>
+  </div>
+} @else {
+  <div class="page">
+    <app-header
+      [profile]="profile()"
+      (openProfile)="openProfileModal()"
+    />
+    <main class="main">
+      @if (actionMessage(); as msg) {
+        <div class="toast" [class.toast--error]="msg.type === 'error'" role="status">
+          {{ msg.text }}
+        </div>
+      }
+      <section class="section" aria-labelledby="jobs-heading">
+        <div class="section-header">
+          <h2 id="jobs-heading" class="heading">Your matched jobs</h2>
+          <button
+            type="button"
+            class="refresh-btn"
+            aria-label="Refresh matches"
+            [disabled]="loading()"
+            (click)="refresh()"
+          >
+            Refresh
+          </button>
+        </div>
+        <app-job-list
+          [jobs]="jobs()"
+          [disabled]="actionsDisabled"
+          (accept)="onAccept($event)"
+          (reject)="onReject($event)"
+          (viewShifts)="onViewShifts($event)"
+        />
+      </section>
+    </main>
+  </div>
+
+  <app-profile-modal
+    [profile]="profile()"
+    [open]="profileModalOpen()"
+    (closed)="closeProfileModal()"
+  />
+
+  @if (shiftsModalJob(); as job) {
+    <app-shifts-modal
+      [shifts]="job.shifts"
+      [jobTitle]="job.jobTitle.name"
+      [open]="true"
+      (closed)="closeShiftsModal()"
+    />
+  }
+}

@@ -1,0 +1,181 @@
+.card {
+  background: var(--card-bg, #fff);
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.header {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  align-items: flex-start;
+}
+
+.image {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.titleBlock {
+  min-width: 0;
+  flex: 1;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text, #111827);
+}
+
+.company {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--text-muted, #6b7280);
+}
+
+.wage {
+  margin: 0.25rem 0 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--primary, #2563eb);
+}
+
+.miles {
+  font-weight: 400;
+  color: var(--text-muted, #6b7280);
+}
+
+.body {
+  padding: 0 1rem 1rem;
+  font-size: 0.875rem;
+  color: var(--text-muted, #6b7280);
+}
+
+.address,
+.reportTo,
+.branch {
+  margin: 0 0 0.5rem;
+}
+
+.address-link {
+  color: var(--primary, #2563eb);
+  text-decoration: none;
+}
+
+.address-link:hover {
+  text-decoration: underline;
+}
+
+.reportTo strong {
+  color: var(--text, #111827);
+}
+
+.shifts {
+  margin-top: 0.75rem;
+}
+
+.shiftsLabel {
+  font-weight: 600;
+  color: var(--text, #111827);
+}
+
+.shiftList {
+  margin: 0.25rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.shiftList li {
+  margin: 0.15rem 0;
+}
+
+.more {
+  list-style: none;
+  margin-left: -1.25rem;
+}
+
+.view-all-shifts {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--primary, #2563eb);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.view-all-shifts:hover {
+  color: var(--primary-dark, #1d4ed8);
+}
+
+.requirements {
+  margin: 0.75rem 0 0;
+  font-size: 0.8125rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-top: 1px solid var(--border-color, #e5e7eb);
+  margin-top: auto;
+}
+
+.reject,
+.accept {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.reject {
+  background: var(--card-bg, #fff);
+  border: 1px solid var(--border-color, #e5e7eb);
+  color: var(--text-muted, #6b7280);
+}
+
+.reject:hover:not(:disabled) {
+  background: #f9fafb;
+  color: var(--text, #111827);
+}
+
+.accept {
+  background: var(--primary, #2563eb);
+  border: none;
+  color: white;
+}
+
+.accept:hover:not(:disabled) {
+  background: var(--primary-dark, #1d4ed8);
+}
+
+.reject:disabled,
+.accept:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (min-width: 640px) {
+  .header {
+    padding: 1.25rem;
+  }
+
+  .body {
+    padding: 0 1.25rem 1.25rem;
+  }
+
+  .actions {
+    padding: 1.25rem;
+  }
+}

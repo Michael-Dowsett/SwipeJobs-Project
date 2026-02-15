@@ -1,0 +1,78 @@
+<article class="card" [attr.data-testid]="'job-' + job().jobId">
+  <div class="header">
+    <img
+      [src]="job().jobTitle.imageUrl"
+      alt=""
+      class="image"
+      width="80"
+      height="80"
+      loading="lazy"
+    />
+    <div class="titleBlock">
+      <h2 class="title">{{ job().jobTitle.name }}</h2>
+      <p class="company">{{ job().company.name }}</p>
+      <p class="wage">
+        {{ wage }}/hr
+        <span class="miles"> · {{ miles }}</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="body">
+    <p class="address"><a class="address-link" [href]="getMapsUrl(job().company.address.formattedAddress)" target="_blank" rel="noopener noreferrer">{{ job().company.address.formattedAddress }}</a></p>
+    <p class="reportTo">
+      Report to: <strong>{{ job().company.reportTo.name }}</strong>
+      @if (reportToPhone) {
+        · {{ reportToPhone }}
+      }
+    </p>
+    <p class="branch">
+      Branch: {{ job().branch }} · {{ branchPhone }}
+    </p>
+
+    @if (job().shifts.length > 0) {
+      <div class="shifts">
+        <span class="shiftsLabel">Shifts:</span>
+        <ul class="shiftList" aria-label="Shift times">
+          @for (shift of displayShifts; track $index) {
+            <li>{{ formatShiftRange(shift.start, shift.end) }}</li>
+          }
+          @if (moreShiftsCount > 0) {
+            <li class="more">
+              <button type="button" class="view-all-shifts" (click)="onViewAllShifts()">
+                View all {{ job().shifts.length }} shifts
+              </button>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+
+    @if (requirementsText()) {
+      <p class="requirements">
+        Requirements: {{ requirementsText() }}
+      </p>
+    }
+  </div>
+
+  <div class="actions">
+    <button
+      type="button"
+      class="reject"
+      [disabled]="disabled()"
+      [attr.aria-label]="'Reject ' + job().jobTitle.name"
+      (click)="onReject()"
+    >
+      No Thanks
+    </button>
+    <button
+      type="button"
+      class="accept"
+      [disabled]="disabled()"
+      [attr.aria-label]="'Accept ' + job().jobTitle.name"
+      (click)="onAccept()"
+    >
+      I'll Take It
+    </button>
+  </div>
+</article>

@@ -1,0 +1,17 @@
+<header class="header">
+  <div class="brand">
+    <span class="logo">SwipeJobs</span>
+    <span class="tagline">Your matched jobs</span>
+  </div>
+  @if (profile(); as p) {
+    <button
+      type="button"
+      class="profile-trigger"
+      aria-label="View profile"
+      (click)="onProfileClick()"
+    >
+      <span class="avatar" aria-hidden>{{ initials }}</span>
+      <span class="name">{{ fullName }}</span>
+    </button>
+  }
+</header>

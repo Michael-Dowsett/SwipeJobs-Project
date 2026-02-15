@@ -1,0 +1,19 @@
+@if (jobs().length === 0) {
+  <div class="empty" data-testid="job-list-empty">
+    <p>No matched jobs right now. Check back later.</p>
+  </div>
+} @else {
+  <ul class="list" aria-label="Matched jobs">
+    @for (job of jobs(); track job.jobId) {
+      <li>
+        <app-job-card
+          [job]="job"
+          [disabled]="disabled()"
+          (accept)="accept.emit($event)"
+          (reject)="reject.emit($event)"
+          (viewShifts)="viewShifts.emit($event)"
+        />
+      </li>
+    }
+  </ul>
+}

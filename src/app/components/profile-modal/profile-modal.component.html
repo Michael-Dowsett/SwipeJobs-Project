@@ -1,0 +1,19 @@
+@if (open()) {
+  <div class="overlay" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title" (click)="onOverlayClick()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2 id="profile-modal-title" class="modal-title">Profile</h2>
+        <button type="button" class="close" aria-label="Close" (click)="onClose()">&times;</button>
+      </div>
+      @if (profile(); as p) {
+        <div class="modal-body">
+          <p class="field"><strong>Name</strong>{{ fullName }}</p>
+          <p class="field"><strong>Email</strong>{{ p.email }}</p>
+          <p class="field"><strong>Phone</strong>{{ formattedPhone }}</p>
+          <p class="field"><strong>Address</strong><a class="address-link" [href]="getMapsUrl(p.address.formattedAddress)" target="_blank" rel="noopener noreferrer">{{ p.address.formattedAddress }}</a></p>
+          <p class="field"><strong>Max job distance</strong>{{ p.maxJobDistance }} miles</p>
+        </div>
+      }
+    </div>
+  </div>
+}

@@ -1,0 +1,15 @@
+@if (open()) {
+  <div class="overlay" role="dialog" aria-modal="true" aria-labelledby="shifts-modal-title" (click)="onOverlayClick()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2 id="shifts-modal-title" class="modal-title">All shifts – {{ jobTitle() }}</h2>
+        <button type="button" class="close" aria-label="Close" (click)="onClose()">&times;</button>
+      </div>
+      <ul class="shift-list" aria-label="Shift times">
+        @for (shift of shifts(); track $index) {
+          <li>{{ formatShiftRange(shift.startDate, shift.endDate) }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+}
